@@ -60,28 +60,34 @@ export const socialLinks = [
   },
 ];
 
-export const stats = [
-  {
-    num: 7,
-    suffix: "+",
-    text: "Core Platforms & Projects",
-  },
-  {
-    num: 15,
-    suffix: "+",
-    text: "Production Tech & Tools",
-  },
-  {
-    num: 2025,
-    suffix: "",
-    text: "Software Engineer at Indah Logistik",
-  },
-  {
-    num: 100,
-    suffix: "%",
-    text: "Production Stability Mindset",
-  },
-];
+export const stats: {
+  num: number | string;
+  suffix: string;
+  text: string;
+  subtext?: string;
+}[] = [
+    {
+      num: 9,
+      suffix: "+",
+      text: "Core Platforms & Projects",
+    },
+    {
+      num: 20,
+      suffix: "+",
+      text: "Production Tech & Tools",
+    },
+    {
+      num: "Linux",
+      suffix: "",
+      text: "Infrastructure & Deployment",
+      subtext: "Server administration, virtualization, networking and deployment",
+    },
+    {
+      num: 100,
+      suffix: "%",
+      text: "Production Stability Mindset",
+    },
+  ];
 
 export const skillClusters = [
   {

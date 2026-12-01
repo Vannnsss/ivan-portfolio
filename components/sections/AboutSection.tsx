@@ -12,7 +12,7 @@ const attributes = [
   { label: "Email Address", value: personalInfo.email, icon: FiMail },
   { label: "Direct Phone", value: personalInfo.phone, icon: FiPhone },
   { label: "Location", value: personalInfo.location, icon: FiMapPin },
-  { label: "Core Focus", value: "Fullstack Web & Linux SysAdmin", icon: FiCheckCircle },
+  { label: "Core Focus", value: "Fullstack & Linux SysAdmin", icon: FiCheckCircle },
 ];
 
 const coreHighlights = [

@@ -103,12 +103,21 @@ export default function HeroSection() {
               className="p-3 sm:p-4 rounded-xl cosmic-glass flex flex-col items-center xl:items-start text-center xl:text-left"
             >
               <div className="text-2xl sm:text-3xl xl:text-4xl font-extrabold text-white flex items-center mb-1">
-                <CountUp end={item.num} duration={3} delay={0.5} />
+                {typeof item.num === "number" ? (
+                  <CountUp end={item.num} duration={3} delay={0.5} />
+                ) : (
+                  <span>{item.num}</span>
+                )}
                 <span className="text-accent">{item.suffix}</span>
               </div>
               <p className="text-[11px] sm:text-xs text-muted-foreground font-mono leading-tight">
                 {item.text}
               </p>
+              {item.subtext && (
+                <p className="text-[10px] sm:text-[11px] text-muted-foreground/75 font-mono leading-tight mt-1">
+                  {item.subtext}
+                </p>
+              )}
             </div>
           ))}
         </motion.div>
