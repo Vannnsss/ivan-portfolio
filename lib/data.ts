@@ -56,13 +56,14 @@ export const socialLinks = [
   {
     name: "Instagram",
     icon: FaInstagram,
-    path: "https://www.instagram.com/1_vannn/",
+    path: "https://www.instagram.com/prtmvannnnn/",
   },
 ];
 
 export const stats: {
   num: number | string;
   suffix: string;
+  suffixEnd?: string;
   text: string;
   subtext?: string;
 }[] = [
@@ -77,10 +78,10 @@ export const stats: {
       text: "Production Tech & Tools",
     },
     {
-      num: "Linux",
-      suffix: "",
-      text: "Infrastructure & Deployment",
-      subtext: "Server administration, virtualization, networking and deployment",
+      num: "E",
+      suffix: "2",
+      suffixEnd: "E",
+      text: "Build · Deploy · Maintain",
     },
     {
       num: 100,

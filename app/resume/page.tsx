@@ -43,7 +43,7 @@ const about = {
     },
     {
       fieldName: "Instagram", 
-      fieldValue: "1_vannn"
+      fieldValue: "prtmvannnnn"
     },
     {
       fieldName: "LinkedIn", 

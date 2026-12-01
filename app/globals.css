@@ -30,24 +30,24 @@
 }
 
 :root {
-  --background: #040409;
-  --foreground: #f2f5f9;
-  --card: rgba(10, 11, 24, 0.7);
-  --card-foreground: #f2f5f9;
-  --popover: #0a0b18;
-  --popover-foreground: #f2f5f9;
-  --primary: #00e5ff;
-  --primary-foreground: #040409;
-  --secondary: #131429;
-  --secondary-foreground: #cad2e2;
-  --muted: #14172f;
-  --muted-foreground: #8a96aa;
-  --accent: #00d7ff;
-  --accent-foreground: #040409;
+  --background: #05040a;
+  --foreground: #faf8f5;
+  --card: rgba(10, 8, 16, 0.72);
+  --card-foreground: #faf8f5;
+  --popover: #0b0912;
+  --popover-foreground: #faf8f5;
+  --primary: #fbbf24;
+  --primary-foreground: #05040a;
+  --secondary: #16121e;
+  --secondary-foreground: #e6dfd3;
+  --muted: #1b1624;
+  --muted-foreground: #a69e94;
+  --accent: #f59e0b;
+  --accent-foreground: #05040a;
   --destructive: #ff4d6d;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.1);
-  --ring: #00d7ff;
+  --border: rgba(245, 158, 11, 0.22);
+  --input: rgba(245, 158, 11, 0.22);
+  --ring: #f59e0b;
 }
 
 @theme {
@@ -64,22 +64,22 @@
   }
 
   .container {
-    width: 125%;
-    max-width: 1000px;
+    width: 100%;
+    max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #040409;
-    color: #f2f5f9;
+    background-color: #05040a;
+    color: #faf8f5;
     overflow-x: hidden;
   }
 
   body {
-    background-color: #040409;
-    color: #f2f5f9;
+    background-color: #05040a;
+    color: #faf8f5;
     overflow-x: hidden;
     width: 100%;
     min-height: 100vh;
@@ -163,12 +163,69 @@
   animation: float-gentle 6s ease-in-out infinite;
 }
 
+/* Space Portfolio Theme Utilities (Gold Gargantua Edition) */
+.Welcome-text {
+  background: linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.45)
+    ),
+    linear-gradient(90.01deg, #fffbeb 0.01%, #fde68a 50.01%, #f59e0b 100%);
+  background-blend-mode: normal, screen;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.Welcome-box {
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 32px;
+  box-shadow: inset 0 -7px 11px rgba(245, 158, 11, 0.14);
+  background: rgba(12, 9, 18, 0.6);
+  display: inline-flex;
+  position: relative;
+  transition: 0.45s cubic-bezier(0.6, 0.6, 0, 1) box-shadow,
+    0.3s ease border-color;
+}
+
+.Welcome-box:hover {
+  box-shadow: inset 0 -7px 14px rgba(251, 191, 36, 0.28),
+    0 0 18px rgba(245, 158, 11, 0.25);
+}
+
+.button-primary {
+  background: linear-gradient(
+    180deg,
+    rgba(180, 83, 9, 0.05) 0%,
+    rgba(245, 158, 11, 0.28) 100%
+  );
+  box-shadow: inset 0 0 12px rgba(253, 230, 138, 0.22);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  transition: all 0.3s ease;
+}
+
+.button-primary:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(180, 83, 9, 0.2) 0%,
+    rgba(245, 158, 11, 0.48) 100%
+  );
+  box-shadow: inset 0 0 14px rgba(253, 230, 138, 0.4),
+    0 0 22px rgba(245, 158, 11, 0.42);
+  border-color: rgba(251, 191, 36, 0.85);
+}
+
 /* Glassmorphism & Cosmic Effects */
 .cosmic-glass {
-  background: rgba(12, 14, 30, 0.65);
+  background: rgba(10, 8, 16, 0.68);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  box-shadow: 0 8px 32px -12px rgba(120, 53, 15, 0.28);
 }
 
 .cosmic-glass-hover {
@@ -176,25 +233,63 @@
 }
 
 .cosmic-glass-hover:hover {
-  background: rgba(16, 20, 42, 0.85);
-  border-color: rgba(0, 215, 255, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(0, 215, 255, 0.15);
+  background: rgba(18, 14, 24, 0.85);
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.28),
+    0 0 18px -6px rgba(251, 191, 36, 0.2);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #ffffff 30%, #00d7ff 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #fde68a 55%, #f59e0b 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-purple {
-  background: linear-gradient(135deg, #00d7ff 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .glow-cyan {
-  box-shadow: 0 0 25px -4px rgba(0, 215, 255, 0.4);
+  box-shadow: 0 0 25px -4px rgba(245, 158, 11, 0.45);
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 40s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee-left,
+.marquee-container:hover .animate-marquee-right {
+  animation-play-state: paused;
 }
 
 /* Accessibility: Reduced motion */

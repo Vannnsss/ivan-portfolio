@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { skillClusters, skillsList } from "@/lib/data";
 import { fadeInUp, staggerContainer, scaleUp } from "@/lib/animations";
 import { FiCheck, FiGrid, FiList } from "react-icons/fi";
+import ParallaxLayer from "@/components/ParallaxLayer";
 
 export default function SkillsSection() {
   const [activeTab, setActiveTab] = useState<"clusters" | "grid">("clusters");
@@ -20,42 +21,44 @@ export default function SkillsSection() {
           className="max-w-6xl mx-auto"
         >
           {/* Section Header */}
-          <motion.div variants={fadeInUp} className="text-center mb-12 max-w-2xl mx-auto">
-            <span className="text-xs uppercase tracking-widest text-accent font-semibold block mb-2">
-              Capabilities & Tooling
-            </span>
-            <h2 className="text-gradient">Technical Competencies</h2>
-            <div className="w-16 h-1 bg-gradient-to-r from-accent to-purple-500 mx-auto mt-4 rounded-full" />
-            <p className="text-muted-foreground text-sm sm:text-base mt-4 font-mono">
-              Kompetensi teknis yang diprioritaskan berdasarkan implementasi nyata di lingkungan produksi, arsitektur server, dan riset komputasi.
-            </p>
+          <ParallaxLayer offset={18}>
+            <motion.div variants={fadeInUp} className="text-center mb-12 max-w-2xl mx-auto">
+              <span className="text-xs uppercase tracking-widest text-accent font-semibold block mb-2">
+                Capabilities & Tooling
+              </span>
+              <h2 className="text-gradient">Technical Competencies</h2>
+              <div className="w-16 h-1 bg-gradient-to-r from-amber-300 to-orange-500 mx-auto mt-4 rounded-full" />
+              <p className="text-muted-foreground text-sm sm:text-base mt-4 font-mono">
+                Kompetensi teknis yang diprioritaskan berdasarkan implementasi nyata di lingkungan produksi, arsitektur server, dan riset komputasi.
+              </p>
 
-            {/* View Switcher */}
-            <div className="inline-flex flex-col sm:flex-row items-stretch sm:items-center p-1.5 sm:p-1 rounded-2xl sm:rounded-xl bg-secondary/40 border border-white/10 mt-6 gap-1.5 sm:gap-1 max-w-full">
-              <button
-                onClick={() => setActiveTab("clusters")}
-                className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-lg text-[11px] sm:text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  activeTab === "clusters"
-                    ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(0,215,255,0.4)]"
-                    : "text-muted-foreground hover:text-white"
-                }`}
-              >
-                <FiList className="text-sm shrink-0" />
-                <span>6 Core Competency Areas</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("grid")}
-                className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-lg text-[11px] sm:text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  activeTab === "grid"
-                    ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(0,215,255,0.4)]"
-                    : "text-muted-foreground hover:text-white"
-                }`}
-              >
-                <FiGrid className="text-sm shrink-0" />
-                <span>Quick Stack View</span>
-              </button>
-            </div>
-          </motion.div>
+              {/* View Switcher */}
+              <div className="inline-flex flex-col sm:flex-row items-stretch sm:items-center p-1.5 sm:p-1 rounded-2xl sm:rounded-xl bg-secondary/40 border border-white/10 mt-6 gap-1.5 sm:gap-1 max-w-full">
+                <button
+                  onClick={() => setActiveTab("clusters")}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-lg text-[11px] sm:text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    activeTab === "clusters"
+                      ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(0,215,255,0.4)]"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  <FiList className="text-sm shrink-0" />
+                  <span>6 Core Competency Areas</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab("grid")}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-lg text-[11px] sm:text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    activeTab === "grid"
+                      ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(0,215,255,0.4)]"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  <FiGrid className="text-sm shrink-0" />
+                  <span>Quick Stack View</span>
+                </button>
+              </div>
+            </motion.div>
+          </ParallaxLayer>
 
           <AnimatePresence mode="wait">
             {activeTab === "clusters" ? (
@@ -80,7 +83,7 @@ export default function SkillsSection() {
                       {/* Top icon and title */}
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-4">
-                          <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 text-accent flex items-center justify-center text-xl group-hover:scale-110 group-hover:bg-accent group-hover:text-black transition-all duration-300">
+                          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-accent flex items-center justify-center text-xl group-hover:scale-110 group-hover:bg-accent group-hover:text-black transition-all duration-300">
                             <Icon />
                           </div>
                           <span className="text-[11px] font-mono text-muted-foreground bg-white/5 px-2.5 py-1 rounded-full border border-white/5">
@@ -113,7 +116,7 @@ export default function SkillsSection() {
                         {cluster.tags.map((tag, tIdx) => (
                           <span
                             key={tIdx}
-                            className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-secondary/50 text-cyan-200/80 border border-white/5"
+                            className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-secondary/50 text-amber-200/85 border border-white/5"
                           >
                             {tag}
                           </span>

@@ -44,7 +44,7 @@ export default function ContactSection() {
               Get in Touch
             </span>
             <h2 className="text-gradient">Let&apos;s Build Together</h2>
-            <div className="w-16 h-1 bg-gradient-to-r from-accent to-purple-500 mx-auto mt-4 rounded-full" />
+            <div className="w-16 h-1 bg-gradient-to-r from-amber-300 to-orange-500 mx-auto mt-4 rounded-full" />
             <p className="text-muted-foreground text-sm sm:text-base mt-4 font-mono">
               Tertarik berdiskusi seputar peluang kerja, proyek web modern, atau integrasi AI? Jangan ragu untuk menghubungi saya.
             </p>
@@ -77,8 +77,8 @@ export default function ContactSection() {
               })}
 
               {/* Status Note */}
-              <div className="p-4 sm:p-5 rounded-2xl border border-cyan-500/20 bg-cyan-950/20 text-cyan-200 text-xs sm:text-sm leading-relaxed font-mono">
-                💡 <strong className="text-cyan-300">Fast Response:</strong> Anda juga bisa mengirim pesan langsung via WhatsApp atau Email untuk koordinasi lebih cepat.
+              <div className="p-4 sm:p-5 rounded-2xl border border-amber-500/25 bg-amber-950/20 text-amber-100 text-xs sm:text-sm leading-relaxed font-mono">
+                💡 <strong className="text-amber-300">Fast Response:</strong> Anda juga bisa mengirim pesan langsung via WhatsApp atau Email untuk koordinasi lebih cepat.
               </div>
             </motion.div>
 
@@ -156,14 +156,14 @@ export default function ContactSection() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full rounded-xl bg-accent text-black font-semibold hover:bg-cyan-300 hover:shadow-[0_0_20px_rgba(0,215,255,0.4)] transition-all cursor-pointer gap-2"
+                  className="w-full rounded-xl bg-accent text-black font-semibold hover:bg-amber-300 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] transition-all cursor-pointer gap-2"
                 >
                   <span>Send via Email Client</span>
                   <FiSend />
                 </Button>
 
                 {submitted && (
-                  <p className="text-xs text-center text-cyan-300 flex items-center justify-center gap-1.5 font-mono pt-2">
+                  <p className="text-xs text-center text-amber-300 flex items-center justify-center gap-1.5 font-mono pt-2">
                     <FiCheckCircle /> Preparing email client... Silakan lanjutkan pengiriman di aplikasi email Anda.
                   </p>
                 )}

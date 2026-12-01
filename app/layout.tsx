@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${jetbrainsMono.variable} antialiased bg-[#040409] text-[#f2f5f9] min-h-screen relative selection:bg-cyan-500/30 selection:text-cyan-200`}
+        className={`${jetbrainsMono.variable} antialiased bg-[#05040a] text-[#faf8f5] min-h-screen relative selection:bg-amber-500/30 selection:text-amber-200`}
       >
         {/* Animated Cosmic Background (Canvas 2D Starfield + Accretion Disk / Black Hole) */}
         <CosmicBackground />

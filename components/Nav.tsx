@@ -39,7 +39,7 @@ export default function Nav() {
             {isActive && (
               <motion.span
                 layoutId="activeNavIndicator"
-                className="absolute left-0 bottom-0 w-full h-[2px] bg-accent rounded-full shadow-[0_0_8px_rgba(0,215,255,0.8)]"
+                className="absolute left-0 bottom-0 w-full h-[2px] bg-accent rounded-full shadow-[0_0_8px_rgba(245,158,11,0.8)]"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
               />
             )}

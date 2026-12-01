@@ -7,6 +7,7 @@ import { projects } from "@/lib/data";
 import { fadeInUp, staggerContainer, scaleUp } from "@/lib/animations";
 import { BsArrowUpRight, BsGithub } from "react-icons/bs";
 import { FiFolder } from "react-icons/fi";
+import ParallaxLayer from "@/components/ParallaxLayer";
 
 export default function ProjectsSection() {
   return (
@@ -19,16 +20,18 @@ export default function ProjectsSection() {
           viewport={{ once: true, margin: "-100px" }}
         >
           {/* Section Header */}
-          <motion.div variants={fadeInUp} className="text-center mb-16 max-w-2xl mx-auto">
-            <span className="text-xs uppercase tracking-widest text-accent font-semibold block mb-2">
-              Portfolio & Engineering Showcase
-            </span>
-            <h2 className="text-gradient">Featured Projects & Systems</h2>
-            <div className="w-16 h-1 bg-gradient-to-r from-accent to-purple-500 mx-auto mt-4 rounded-full" />
-            <p className="text-muted-foreground text-sm sm:text-base mt-4 font-mono">
-              Eksplorasi sistem produksi nyata: ekosistem logistik nasional (Indah Logistik, Indah Expres, Josal), marketplace  (IndahMall), migrasi infrastruktur Linux & Proxmox, sistem presensi pengenalan wajah, serta arsitektur live commerce real-time.
-            </p>
-          </motion.div>
+          <ParallaxLayer offset={18}>
+            <motion.div variants={fadeInUp} className="text-center mb-16 max-w-2xl mx-auto">
+              <span className="text-xs uppercase tracking-widest text-accent font-semibold block mb-2">
+                Portfolio & Engineering Showcase
+              </span>
+              <h2 className="text-gradient">Featured Projects & Systems</h2>
+              <div className="w-16 h-1 bg-gradient-to-r from-amber-300 to-orange-500 mx-auto mt-4 rounded-full" />
+              <p className="text-muted-foreground text-sm sm:text-base mt-4 font-mono">
+                Eksplorasi sistem produksi nyata: ekosistem logistik nasional (Indah Logistik, Indah Expres, Josal), marketplace  (IndahMall), migrasi infrastruktur Linux & Proxmox, sistem presensi pengenalan wajah, serta arsitektur live commerce real-time.
+              </p>
+            </motion.div>
+          </ParallaxLayer>
 
           {/* Projects Editorial Cosmic Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
@@ -42,12 +45,19 @@ export default function ProjectsSection() {
                 {/* Project Image Container */}
                 <div>
                   <div className="relative w-full h-[220px] sm:h-[240px] overflow-hidden bg-black/40 border-b border-border/50">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
+                    <ParallaxLayer
+                      offset={18}
+                      scaleRange={[1.08, 1.08]}
+                      className="w-full h-full"
+                      innerClassName="relative w-full h-[120%] -top-[10%]"
+                    >
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                    </ParallaxLayer>
 
                     {/* Dark gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070814] via-transparent to-transparent opacity-80" />
@@ -58,7 +68,7 @@ export default function ProjectsSection() {
                     </div>
 
                     {/* Category Badge */}
-                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 max-w-[65%] sm:max-w-[70%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-cyan-950/80 backdrop-blur-md border border-cyan-400/30 text-[10px] sm:text-[11px] font-mono text-cyan-300">
+                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 max-w-[65%] sm:max-w-[70%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-amber-950/80 backdrop-blur-md border border-amber-400/30 text-[10px] sm:text-[11px] font-mono text-amber-300">
                       {item.category}
                     </div>
                   </div>
@@ -77,7 +87,7 @@ export default function ProjectsSection() {
                         {item.repositories.map((repo, rIdx) => (
                           <span
                             key={rIdx}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/40 text-cyan-300 border border-cyan-500/20"
+                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/40 text-amber-300 border border-amber-500/25"
                           >
                             {repo}
                           </span>
@@ -112,7 +122,7 @@ export default function ProjectsSection() {
                         href={item.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 py-2 px-3 rounded-xl bg-accent text-black font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-cyan-300 transition-colors"
+                        className="flex-1 py-2 px-3 rounded-xl bg-accent text-black font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-amber-300 transition-colors"
                       >
                         <span>Live Demo</span>
                         <BsArrowUpRight />

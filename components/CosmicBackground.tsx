@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 
 interface Star {
   x: number;
@@ -14,10 +15,17 @@ interface Star {
   color: string;
 }
 
-const STAR_COLORS = ["#ffffff", "#e0f7ff", "#b9e6ff", "#d4c8ff", "#a3e5ff"];
+const STAR_COLORS = ["#ffffff", "#fef3c7", "#fde68a", "#fbbf24", "#fed7aa"];
 
 export default function CosmicBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  const nebulaY = useTransform(scrollY, [0, 3000], [0, -180]);
+  const orb1Y = useTransform(scrollY, [0, 3000], [0, -260]);
+  const orb2Y = useTransform(scrollY, [0, 3000], [0, -140]);
+  const orb3Y = useTransform(scrollY, [0, 3000], [0, -220]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -97,7 +105,11 @@ export default function CosmicBackground() {
         }
 
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        const parallaxOffset = prefersReducedMotion
+          ? 0
+          : (window.scrollY * star.radius * 0.14) % height;
+        const drawY = ((star.y - parallaxOffset) % height + height) % height;
+        ctx.arc(star.x, drawY, star.radius, 0, Math.PI * 2);
         ctx.fillStyle = star.color;
         ctx.globalAlpha = star.alpha;
         ctx.shadowBlur = star.radius > 1 ? 6 : 0;
@@ -128,34 +140,25 @@ export default function CosmicBackground() {
       {/* Dynamic Starfield Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 
-      {/* Hero Cosmic Atmospheric Nebula Glow */}
-      <div className="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] md:w-[650px] xl:w-[800px] aspect-square pointer-events-none">
-        {/* Soft Radial Ambient Nebula Glow */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/15 via-purple-600/10 to-transparent blur-[90px] sm:blur-[130px] animate-cosmic-pulse opacity-75" />
+      {/* Subtle Deep Space Warm Gold Nebula Glow */}
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: nebulaY }}
+        className="absolute top-[15%] left-1/2 -translate-x-1/2 w-[520px] sm:w-[820px] h-[420px] sm:h-[580px] rounded-full bg-amber-600/10 blur-[130px] pointer-events-none will-change-transform"
+      />
 
-        {/* Accretion Disk Subtle Outer Ring */}
-        <div
-          className="absolute inset-[15%] rounded-full border border-cyan-400/15 blur-[1px] animate-spin-slow opacity-40"
-          style={{
-            background:
-              "radial-gradient(circle, transparent 60%, rgba(0, 215, 255, 0.05) 68%, rgba(168, 85, 247, 0.08) 78%, transparent 85%)",
-          }}
-        />
-
-        {/* Accretion Disk Subtle Inner Swirl */}
-        <div
-          className="absolute inset-[26%] rounded-full border border-purple-500/20 blur-[2px] animate-spin-reverse opacity-50"
-          style={{
-            background:
-              "radial-gradient(circle, transparent 55%, rgba(0, 229, 255, 0.08) 68%, rgba(139, 92, 246, 0.05) 80%, transparent 88%)",
-          }}
-        />
-      </div>
-
-      {/* Ambient Cosmic Lights throughout the page */}
-      <div className="absolute top-[45%] -left-[15%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[140px]" />
-      <div className="absolute top-[75%] -right-[15%] w-[600px] h-[600px] bg-purple-700/10 rounded-full blur-[160px]" />
-      <div className="absolute bottom-[5%] left-[20%] w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-[130px]" />
+      {/* Ambient Cosmic Lights throughout the page with Differential Parallax */}
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: orb1Y }}
+        className="absolute top-[45%] -left-[15%] w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[140px] will-change-transform"
+      />
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: orb2Y }}
+        className="absolute top-[75%] -right-[15%] w-[600px] h-[600px] bg-orange-700/10 rounded-full blur-[160px] will-change-transform"
+      />
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: orb3Y }}
+        className="absolute bottom-[5%] left-[20%] w-[450px] h-[450px] bg-yellow-600/8 rounded-full blur-[130px] will-change-transform"
+      />
     </div>
   );
 }
