@@ -8,7 +8,7 @@ import { FiCheck, FiGrid, FiList } from "react-icons/fi";
 import ParallaxLayer from "@/components/ParallaxLayer";
 
 export default function SkillsSection() {
-  const [activeTab, setActiveTab] = useState<"clusters" | "grid">("clusters");
+  const [activeTab, setActiveTab] = useState<"clusters" | "grid">("grid");
 
   return (
     <section id="skills" className="py-20 xl:py-28 relative scroll-mt-20">
@@ -35,26 +35,26 @@ export default function SkillsSection() {
               {/* View Switcher */}
               <div className="inline-flex flex-col sm:flex-row items-stretch sm:items-center p-1.5 sm:p-1 rounded-2xl sm:rounded-xl bg-secondary/40 border border-white/10 mt-6 gap-1.5 sm:gap-1 max-w-full">
                 <button
-                  onClick={() => setActiveTab("clusters")}
-                  className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-lg text-[11px] sm:text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                    activeTab === "clusters"
-                      ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(0,215,255,0.4)]"
-                      : "text-muted-foreground hover:text-white"
-                  }`}
-                >
-                  <FiList className="text-sm shrink-0" />
-                  <span>6 Core Competency Areas</span>
-                </button>
-                <button
                   onClick={() => setActiveTab("grid")}
                   className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-lg text-[11px] sm:text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     activeTab === "grid"
-                      ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(0,215,255,0.4)]"
+                      ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(245,158,11,0.4)]"
                       : "text-muted-foreground hover:text-white"
                   }`}
                 >
                   <FiGrid className="text-sm shrink-0" />
                   <span>Quick Stack View</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab("clusters")}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-lg text-[11px] sm:text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    activeTab === "clusters"
+                      ? "bg-accent text-black font-semibold shadow-[0_0_15px_rgba(245,158,11,0.4)]"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  <FiList className="text-sm shrink-0" />
+                  <span>6 Core Competency Areas</span>
                 </button>
               </div>
             </motion.div>
@@ -65,10 +65,10 @@ export default function SkillsSection() {
               /* 6 Structured Clusters with Practical Engineering Points */
               <motion.div
                 key="clusters"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
               >
                 {skillClusters.map((cluster, index) => {
@@ -133,10 +133,10 @@ export default function SkillsSection() {
               /* Quick Tech Icons Grid */
               <motion.div
                 key="grid"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
                 className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5"
               >
                 {skillsList.map((skill, index) => {
